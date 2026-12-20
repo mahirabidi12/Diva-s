@@ -1,0 +1,14 @@
+{
+  "id": "abidimahir/name-that-llm-05-pretrained-embeddings",
+  "title": "Name That LLM 05 Pretrained Embeddings",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "competition_sources": ["name-that-llm"],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "model_sources": ["betlbaak/sentence-transformersall-minilm-l6-v2/Other/default/1"]
+}

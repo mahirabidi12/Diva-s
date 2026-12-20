@@ -1,0 +1,8 @@
+Kaggle username: abidimahir
+Team name: (fill in — check competition "Team" tab on kaggle.com)
+Kaggle notebook link: (fill in — link to the notebook used for your best submission)
+
+(Fill in just before zipping. Also check live on kaggle.com and note separately on the
+submission form, not in this file unless asked: current public leaderboard rank, and your
+Kaggle Competitions tier — e.g. Novice/Contributor/Expert/Master/Grandmaster, visible on your
+profile page.)

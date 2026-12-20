@@ -1,0 +1,14 @@
+{
+  "id": "abidimahir/name-that-llm-06-embeddings-no-grouping",
+  "title": "Name That LLM 06 Embeddings No Grouping",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "competition_sources": ["name-that-llm"],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "model_sources": ["betlbaak/sentence-transformersall-minilm-l6-v2/Other/default/1"]
+}
