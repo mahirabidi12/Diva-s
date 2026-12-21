@@ -15,6 +15,7 @@ they're half of what the viva will ask about.
 | 09 | 2026-12-20 | Fork of kozykappa's public "[LB 0.755] Kimi Probe Calibration + Qwen 27B" (Sanaa) | inherited | Kimi probe weight 0.10 → 0.08 + per-stage time guards | — | **0.755** (ref `60182953`) | Credited fork. |
 | 10 | 2026-12-22 | Control: unmodified fork of `matterhorn3838/name-that-llm-v1` (lightningv08 0.756 line + evereschen Flash Morphology Gate, `WEIGHT=0.30`) | inherited | inherited | — | PENDING (ref `60234577`) | Credited fork, run as the control for attempt 11 so the effect of our change can be read directly. |
 | 11 | 2026-12-22 | Attempt 10 + kozykappa's Dual Prompt Matching & Peer Consistency, run after the Flash gate | inherited + saved Qwen/TF-IDF prompt groups | Peer step limited to Claude/Gemini, both matchers must agree, ≤1 change per group, ≤8 changes total; **our change: rows moved by the Flash gate are excluded both as candidates and as the confident peer** | — | PENDING (ref `60234579`) | First change of ours on top of the public frontier. Rebuilt by `approaches/11_flashgate_peer_consistency/build_notebook.py`. |
+| 12 | 2026-12-22 | Whodunit v3 (Sanaa): attempt 10's base + **our topic-centred frozen Qwen3-0.6B/1.7B reader** blended into infer.py as `log P + 0.2·log Q` | inherited + our reader (7-layer mean-pooled hidden states, centred within recovered prompt groups) | our linear head (LR C=0.05, trained on train.csv), agreement gate ≥0.30, fail-safe to base output | stack-OOF blend: 0.797 → 0.810 (full groups); +0.009..+0.019 with partial groups | PENDING (ref `60236240`) | Second change of ours on the public frontier. Read against attempt 10 (same base). Details: `approaches/12_whodunit_v3_reader_blend/`, `experiments/sanaa/README.md`. |
 
 ## Log
 
@@ -345,3 +346,20 @@ they're half of what the viva will ask about.
   well they separate it (AUC ≤ 0.71 everywhere). That is why the post-hoc duplicate fixes target
   this pair.
 - **Results:** see table (filled in when scoring finishes).
+
+### 2026-12-15 → 2026-12-22 — Sanaa: grouping diagnosis, our own reader, attempt 12
+- **Prompt-group recovery** by content-word TF-IDF + average-linkage clustering at cosine distance 0.90:
+  ARI 0.961 vs the true `prompt_id`. TF-IDF classifier + centring + at-most-one assignment: 0.352 → 0.454 grouped CV.
+- **Why attempt 05 dropped on the LB:** it forced n/18 clusters. With partial prompt groups (uneven per-model
+  counts in the hidden test), forced clustering merges prompts. Simulated: forced n/18 gave 0.355-0.380,
+  threshold clustering 0.377-0.409. (`experiments/sanaa/src/partial_sim.py`)
+- **External response corpus hurt** n-gram models on held-out prompts (e.g. 0.452 → 0.378). Negative result.
+- **Our reader:** frozen Qwen3-0.6B + 1.7B base, mean-pooled hidden states at 7 layers, **centred within prompt
+  groups**, linear head. Grouped CV 0.621 (full groups) / 0.563 (partial groups), vs 0.45 for TF-IDF.
+- **Validated against the public stack** using the CC0 OOF file `tbn12321/ntl-stack-oof` (stack LB 0.758): adding
+  our reader at w=0.2 lifts OOF BA 0.797 → 0.810, and +0.009 to +0.019 under partial groups. The same features
+  uncentred add nothing, so the centring is the contribution.
+- **Attempt 12** puts this reader into matterhorn V1 (same base as attempt 10). Built in the browser because API
+  pushes of >1 MB or GPU notebooks were rejected (403) on Sanaa's account. Verified on Kaggle: the reader ran in the
+  commit run, the patch is present exactly once, the notebook parses. Submitted 22 Dec, score pending.
+
