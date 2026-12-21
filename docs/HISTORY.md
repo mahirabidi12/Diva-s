@@ -12,6 +12,9 @@ they're half of what the viva will ask about.
 | 02 | 2026-12-19 | Same classifier as 01 + prompt-group joint assignment (Hungarian algorithm) | same features | same LR, same proba fed into `linear_sum_assignment` per inferred/true prompt group | baseline 0.3289 \u2192 **oracle-grouped 0.4178** \u2192 **practical-grouped 0.4138** | not submitted | Blind content-TF-IDF clustering recovers true `prompt_id` groups almost perfectly (mean adjusted Rand score **0.985**), so the practical version captures nearly all of the oracle ceiling. Confirms the technique is real, not just a community guess. Sibling confusion is *still* the main residual error \u2014 the assignment resolves ties when the classifier's probabilities are informative, but can't invent signal the base classifier doesn't have. Next lever: improve the base classifier itself. |
 | 07 | 2026-12-20 | Fine-tuned `deberta-v3-base` transformer (our own work) | raw text, no stylo/TF-IDF | DeBERTa-v3-base (183.8M params), full fine-tune, AdamW + linear warmup/decay, AMP | v1 0.2041, v2 0.2952 (GroupKFold-5) | not submitted (abandoned) | **Underperforms the classical baseline.** v1 severely underfit (3 epochs, LR 2e-5 — loss barely left random baseline). v2 (10 epochs, LR 3e-5) converged properly but still landed below attempt 01 (0.3289), with extreme per-class recall variance. Abandoned per decision to pursue attempt 08 instead. |
 | 08 | 2026-12-20 | **Fork of a public Kaggle notebook** (`kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20`) — not our own work | 19 external dataset sources, 20 model sources (27B-param quantized LLM + 6 other reader models) | Qwen3.8-27B NF4 LoRA "reader" + GLM-5.3/Kimi-K3 LLM-judge probes + exact combinatorial-DP prompt-group posterior + Gaussian calibration, hand-tuned ensemble weights | not computed by us (inherited pipeline) | **0.754** (official submission, ref `60177437`) | Forked under our own account with the author's exact `kernel-metadata.json` (dataset/model/kernel sources, docker image, machine shape) unchanged, to test reproducibility. Score matches the original notebook's claim exactly, confirming it's real and not a fluke. **This is not work we designed, trained, or can defend as our own understanding** — see note below and `VIVA_PREP.md`. |
+| 09 | 2026-12-20 | Fork of kozykappa's public "[LB 0.755] Kimi Probe Calibration + Qwen 27B" (Sanaa) | inherited | Kimi probe weight 0.10 → 0.08 + per-stage time guards | — | **0.755** (ref `60182953`) | Credited fork. |
+| 10 | 2026-12-22 | Control: unmodified fork of `matterhorn3838/name-that-llm-v1` (lightningv08 0.756 line + evereschen Flash Morphology Gate, `WEIGHT=0.30`) | inherited | inherited | — | PENDING (ref `60234577`) | Credited fork, run as the control for attempt 11 so the effect of our change can be read directly. |
+| 11 | 2026-12-22 | Attempt 10 + kozykappa's Dual Prompt Matching & Peer Consistency, run after the Flash gate | inherited + saved Qwen/TF-IDF prompt groups | Peer step limited to Claude/Gemini, both matchers must agree, ≤1 change per group, ≤8 changes total; **our change: rows moved by the Flash gate are excluded both as candidates and as the confident peer** | — | PENDING (ref `60234579`) | First change of ours on top of the public frontier. Rebuilt by `approaches/11_flashgate_peer_consistency/build_notebook.py`. |
 
 ## Log
 
@@ -300,3 +303,45 @@ they're half of what the viva will ask about.
   authorship. See `docs/VIVA_PREP.md` for how this is being framed for the report/assignment.
 - **Submissions used**: attempt 08 was the first of 5 daily submissions on 2026-12-20 (quota reset
   from the previous day). 4 remain as of this submission.
+
+### 2026-12-22 — Attempts 10 and 11: the 0.757 frontier, then merging its two branches (Chhavi)
+- **Where the public frontier is.** Every public notebook at 0.756-0.757 descends from the same
+  ~10.5k-line pipeline. Pulled the top ones and diffed them cell by cell (not by reading
+  descriptions). There are two live branches, and they differ in only a handful of cells:
+  - `matterhorn3838/name-that-llm-v1` (top of the public score sort): lightningv08's 0.756 line
+    (cross-family ATLAS with challenger weight 0.20 for new Claude/GLM challengers, 0.30
+    otherwise) + **evereschen's Flash Morphology Gate**, a final step that re-decides
+    gemini-3.7 vs gemini-3.8 duplicates between reciprocal same-prompt partners using a fixed
+    style model fitted on external data.
+  - `kozykappa/lb-0-757-ntl-probe-calibration-family-atlas`: cross-family weight 0.32 (no
+    challenger rule), an `infer.py` that also saves the Qwen-embedding and TF-IDF prompt
+    groupings, and a final **peer-consistency** step: inside a prompt group that both
+    groupings agree on, if two passages share a Claude/Gemini author and one is much more
+    confident, the weaker one moves to its runner-up sibling (at most 8 changes in total).
+  - Others (`csvyyds`, `kalidenaiarys`, `lightningv08` V5, `pedrowesterhout`/`mzishran`
+    "distinct") vary only the Kimi probe weight (0.07/0.08/0.10), the cross weight, or add a
+    second pass of the Flash gate.
+- **Attempt 10 (control):** matterhorn V1 unmodified, to pin the exact score of our base on our
+  own account.
+- **Attempt 11 (our change):** matterhorn V1 + kozykappa's peer-consistency step, appended
+  after the Flash gate. The two steps fix different errors (gemini-3.7/3.8 duplicates vs.
+  Claude/Gemini duplicate authors inside a prompt), so their gains should add. We made one
+  change to the port: the Flash gate now records which rows it moved, and the peer step may not
+  revisit those rows or use them as the confident peer, so it cannot undo a gate decision.
+  `stable` already excluded most of them (a gate move is never the base argmax), so this is a
+  guarantee, not a behaviour change in the common case.
+- **Checks before submitting:** cell-level diff of the build against both parents; every code
+  cell parses; both Kaggle "Save & Run All" versions finished and wrote a valid
+  `submission.parquet` on the 3-row preview. (The preview takes a fast path, so the real path
+  only runs in the hidden rerun; the new step is wrapped in try/except and falls back to the
+  verified ATLAS output on any error.)
+- **Why A and B together:** each scores in 4-8 h, and differences at this level are a few rows
+  (one row of a small class ≈ 0.0003-0.0005 balanced accuracy), so a same-day control is the only
+  way to read B's effect against noise from code drift.
+- **Context from public OOF files** (`emanuelemiranda/where-the-public-frontier-fails-per-class-oof-map`):
+  the remaining errors of the strongest stack are 73% inside a family. The biggest leaks are
+  gemini-3.7 read as 3.8 (40%), 3.8 read as 3.7 (22%), and gpt-5.6-sol read as luna/terra. For
+  the 3.7/3.8 pair, the files differ mostly in *where they put the boundary* rather than in how
+  well they separate it (AUC ≤ 0.71 everywhere). That is why the post-hoc duplicate fixes target
+  this pair.
+- **Results:** see table (filled in when scoring finishes).
