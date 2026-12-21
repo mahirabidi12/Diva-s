@@ -1,0 +1,21 @@
+{
+ "id": "sanaaara/whodunit-v2-qwen-reader",
+ "title": "Whodunit v2 Qwen Reader",
+ "code_file": "whodunit-v2-qwen-reader.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_tpu": false,
+ "enable_internet": false,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "competition_sources": [
+  "name-that-llm"
+ ],
+ "kernel_sources": [],
+ "model_sources": [
+  "qwen-lm/qwen-3/Transformers/0.6b-base/1",
+  "qwen-lm/qwen-3/Transformers/1.7b-base/1"
+ ]
+}

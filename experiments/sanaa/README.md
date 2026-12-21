@@ -28,3 +28,19 @@ one-model-per-prompt constraint across them. Simulation on held-out prompts (ass
 | 2-6 | 0.353 | 0.355 | **0.377** |
 
 The top public notebooks also cap groups at 18 and allow repeated labels inside a group, which matches this.
+
+## 4. Our own reader: frozen Qwen3 base model, topic-centred
+`src/extract_llm.py` (mean-pooled hidden states at 7 layer fractions, fp16, max_len 512),
+`src/eval_llm_feats.py`, `src/eval_partial_llm.py`; standalone notebook in `kaggle_v2/`.
+Features are centred within each prompt group (train: true `prompt_id`; test: recovered groups), then
+StandardScaler + LogisticRegression(C=0.05, balanced).
+
+| | full groups | partial 2-18 | partial 2-6 |
+|---|---|---|---|
+| TF-IDF + assignment (section 1) | 0.457 | 0.409 | 0.377 |
+| Qwen3-0.6B centred + assignment | 0.598 | 0.546 | 0.463 |
+| Qwen3-1.7B centred + assignment | 0.603 | 0.554 | 0.466 |
+| **0.6B + 1.7B centred + assignment** | **0.621** | **0.563** | **0.479** |
+
+End-to-end fake test (30 held-out prompts, random partial groups, no labels): 0.56-0.60. Not submitted
+standalone; it is used as an extra reader in attempt 12.
