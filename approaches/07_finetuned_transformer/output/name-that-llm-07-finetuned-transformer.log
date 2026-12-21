@@ -1,0 +1,344 @@
+[{"stream_name":"stderr","time":8.654328315,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.654394464,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.654400962,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.654404977,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.28621431,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.286263718,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.286272811,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.28627729,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":41.160232304,"data":"Device: cuda | mixed precision: True\n"}
+,{"stream_name":"stdout","time":41.283626655,"data":"Train shape: (2699, 4) | Test shape: (3, 2)\n"}
+,{"stream_name":"stdout","time":41.304138248,"data":"Using pretrained model dir: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stdout","time":43.134980355,"data":"--- Fold 0 ---  train=2159  val=540\n"}
+,{"stream_name":"stderr","time":44.177859915,"data":"[transformers] \u001b[1mDebertaV2ForSequenceClassification LOAD REPORT\u001b[0m from: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stderr","time":44.177893553,"data":"Key                 | Status  | \n"}
+,{"stream_name":"stderr","time":44.177900048,"data":"--------------------+---------+-\n"}
+,{"stream_name":"stderr","time":44.177905289,"data":"pooler.dense.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":44.177910394,"data":"classifier.bias     | MISSING | \n"}
+,{"stream_name":"stderr","time":44.177915432,"data":"pooler.dense.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":44.177920272,"data":"classifier.weight   | MISSING | \n"}
+,{"stream_name":"stderr","time":44.177925144,"data":"\n"}
+,{"stream_name":"stderr","time":44.177930297,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":44.177935792,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":44.177941611,"data":"\n"}
+,{"stream_name":"stderr","time":44.177946504,"data":"[transformers] \u001b[1mDebertaV2ForSequenceClassification LOAD REPORT\u001b[0m from: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stderr","time":44.177952171,"data":"Key                 | Status  | \n"}
+,{"stream_name":"stderr","time":44.177956898,"data":"--------------------+---------+-\n"}
+,{"stream_name":"stderr","time":44.177961854,"data":"pooler.dense.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":44.177966988,"data":"classifier.bias     | MISSING | \n"}
+,{"stream_name":"stderr","time":44.177971788,"data":"pooler.dense.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":44.177976601,"data":"classifier.weight   | MISSING | \n"}
+,{"stream_name":"stderr","time":44.177981728,"data":"\n"}
+,{"stream_name":"stderr","time":44.177986522,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":44.17799158,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":57.056907289,"data":"/tmp/ipykernel_23/210688343.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":57.056943141,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=USE_AMP)\n"}
+,{"stream_name":"stderr","time":57.056952893,"data":"/tmp/ipykernel_23/210688343.py:28: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":57.056957573,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":57.056961397,"data":"\n"}
+,{"stream_name":"stderr","time":57.056965267,"data":"/tmp/ipykernel_23/210688343.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":57.056969576,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=USE_AMP)\n"}
+,{"stream_name":"stderr","time":57.056973478,"data":"/tmp/ipykernel_23/210688343.py:28: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":57.05697778,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stdout","time":120.842196015,"data":"    epoch 1/10  avg_loss=2.8161\n"}
+,{"stream_name":"stdout","time":185.820954981,"data":"    epoch 2/10  avg_loss=2.4566\n"}
+,{"stream_name":"stdout","time":250.463904849,"data":"    epoch 3/10  avg_loss=2.3207\n"}
+,{"stream_name":"stdout","time":314.32121946,"data":"    epoch 4/10  avg_loss=2.2178\n"}
+,{"stream_name":"stdout","time":378.512106743,"data":"    epoch 5/10  avg_loss=2.0883\n"}
+,{"stream_name":"stdout","time":443.263749896,"data":"    epoch 6/10  avg_loss=1.9030\n"}
+,{"stream_name":"stdout","time":507.61434397,"data":"    epoch 7/10  avg_loss=1.7325\n"}
+,{"stream_name":"stdout","time":572.45287464,"data":"    epoch 8/10  avg_loss=1.5866\n"}
+,{"stream_name":"stdout","time":637.24931639,"data":"    epoch 9/10  avg_loss=1.4636\n"}
+,{"stream_name":"stdout","time":701.996179149,"data":"    epoch 10/10  avg_loss=1.3797\n"}
+,{"stream_name":"stderr","time":702.016231008,"data":"/tmp/ipykernel_23/210688343.py:51: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":702.016284146,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":702.016290881,"data":"\n"}
+,{"stream_name":"stderr","time":702.016295408,"data":"/tmp/ipykernel_23/210688343.py:51: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":702.016300256,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stdout","time":707.385132424,"data":"  fold 0 balanced_accuracy=0.2833\n"}
+,{"stream_name":"stdout","time":707.565367159,"data":"--- Fold 1 ---  train=2159  val=540\n"}
+,{"stream_name":"stderr","time":707.65955528,"data":"[transformers] \u001b[1mDebertaV2ForSequenceClassification LOAD REPORT\u001b[0m from: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stderr","time":707.659584017,"data":"Key                 | Status  | \n"}
+,{"stream_name":"stderr","time":707.659619641,"data":"--------------------+---------+-\n"}
+,{"stream_name":"stderr","time":707.65962497,"data":"pooler.dense.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":707.659630002,"data":"classifier.bias     | MISSING | \n"}
+,{"stream_name":"stderr","time":707.65965147,"data":"pooler.dense.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":707.659655217,"data":"classifier.weight   | MISSING | \n"}
+,{"stream_name":"stderr","time":707.659662326,"data":"\n"}
+,{"stream_name":"stderr","time":707.659664702,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":707.65966709,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":707.659669689,"data":"\n"}
+,{"stream_name":"stderr","time":707.659671979,"data":"[transformers] \u001b[1mDebertaV2ForSequenceClassification LOAD REPORT\u001b[0m from: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stderr","time":707.659674602,"data":"Key                 | Status  | \n"}
+,{"stream_name":"stderr","time":707.659676976,"data":"--------------------+---------+-\n"}
+,{"stream_name":"stderr","time":707.659679258,"data":"pooler.dense.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":707.659681542,"data":"classifier.bias     | MISSING | \n"}
+,{"stream_name":"stderr","time":707.659683835,"data":"pooler.dense.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":707.659686257,"data":"classifier.weight   | MISSING | \n"}
+,{"stream_name":"stderr","time":707.659688584,"data":"\n"}
+,{"stream_name":"stderr","time":707.659690796,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":707.659693067,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":708.066414117,"data":"/tmp/ipykernel_23/210688343.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":708.066446243,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=USE_AMP)\n"}
+,{"stream_name":"stderr","time":708.066451263,"data":"/tmp/ipykernel_23/210688343.py:28: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":708.066455536,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":708.066459021,"data":"\n"}
+,{"stream_name":"stderr","time":708.066462485,"data":"/tmp/ipykernel_23/210688343.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":708.066466399,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=USE_AMP)\n"}
+,{"stream_name":"stderr","time":708.066469771,"data":"/tmp/ipykernel_23/210688343.py:28: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":708.066474044,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stdout","time":772.131187756,"data":"    epoch 1/10  avg_loss=2.7601\n"}
+,{"stream_name":"stdout","time":836.583200729,"data":"    epoch 2/10  avg_loss=2.2753\n"}
+,{"stream_name":"stdout","time":901.569682595,"data":"    epoch 3/10  avg_loss=2.0339\n"}
+,{"stream_name":"stdout","time":965.833618551,"data":"    epoch 4/10  avg_loss=1.8746\n"}
+,{"stream_name":"stdout","time":1030.012962544,"data":"    epoch 5/10  avg_loss=1.7538\n"}
+,{"stream_name":"stdout","time":1093.782155478,"data":"    epoch 6/10  avg_loss=1.6113\n"}
+,{"stream_name":"stdout","time":1158.581016507,"data":"    epoch 7/10  avg_loss=1.4837\n"}
+,{"stream_name":"stdout","time":1222.924694009,"data":"    epoch 8/10  avg_loss=1.3573\n"}
+,{"stream_name":"stdout","time":1287.504666592,"data":"    epoch 9/10  avg_loss=1.2451\n"}
+,{"stream_name":"stdout","time":1352.76717337,"data":"    epoch 10/10  avg_loss=1.1779\n"}
+,{"stream_name":"stderr","time":1352.786995239,"data":"/tmp/ipykernel_23/210688343.py:51: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":1352.787026749,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":1352.787030875,"data":"\n"}
+,{"stream_name":"stderr","time":1352.787034007,"data":"/tmp/ipykernel_23/210688343.py:51: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":1352.787037386,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stdout","time":1358.175676903,"data":"  fold 1 balanced_accuracy=0.2667\n"}
+,{"stream_name":"stdout","time":1358.323905139,"data":"--- Fold 2 ---  train=2159  val=540\n"}
+,{"stream_name":"stderr","time":1358.416056178,"data":"[transformers] \u001b[1mDebertaV2ForSequenceClassification LOAD REPORT\u001b[0m from: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stderr","time":1358.416090659,"data":"Key                 | Status  | \n"}
+,{"stream_name":"stderr","time":1358.416103256,"data":"--------------------+---------+-\n"}
+,{"stream_name":"stderr","time":1358.416107019,"data":"pooler.dense.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":1358.416110472,"data":"classifier.bias     | MISSING | \n"}
+,{"stream_name":"stderr","time":1358.416113692,"data":"pooler.dense.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":1358.41611687,"data":"classifier.weight   | MISSING | \n"}
+,{"stream_name":"stderr","time":1358.416120086,"data":"\n"}
+,{"stream_name":"stderr","time":1358.41612313,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":1358.416126248,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":1358.416130125,"data":"\n"}
+,{"stream_name":"stderr","time":1358.416133252,"data":"[transformers] \u001b[1mDebertaV2ForSequenceClassification LOAD REPORT\u001b[0m from: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stderr","time":1358.416136928,"data":"Key                 | Status  | \n"}
+,{"stream_name":"stderr","time":1358.416140086,"data":"--------------------+---------+-\n"}
+,{"stream_name":"stderr","time":1358.416143115,"data":"pooler.dense.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":1358.416146244,"data":"classifier.bias     | MISSING | \n"}
+,{"stream_name":"stderr","time":1358.416149288,"data":"pooler.dense.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":1358.416152347,"data":"classifier.weight   | MISSING | \n"}
+,{"stream_name":"stderr","time":1358.416155425,"data":"\n"}
+,{"stream_name":"stderr","time":1358.416158415,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":1358.416161476,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":1358.822600479,"data":"/tmp/ipykernel_23/210688343.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":1358.822641099,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=USE_AMP)\n"}
+,{"stream_name":"stderr","time":1358.82264594,"data":"/tmp/ipykernel_23/210688343.py:28: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":1358.822680175,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":1358.822685492,"data":"\n"}
+,{"stream_name":"stderr","time":1358.82268986,"data":"/tmp/ipykernel_23/210688343.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":1358.822694642,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=USE_AMP)\n"}
+,{"stream_name":"stderr","time":1358.822710863,"data":"/tmp/ipykernel_23/210688343.py:28: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":1358.822714773,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stdout","time":1423.804839937,"data":"    epoch 1/10  avg_loss=2.8092\n"}
+,{"stream_name":"stdout","time":1488.76785291,"data":"    epoch 2/10  avg_loss=2.3990\n"}
+,{"stream_name":"stdout","time":1553.905833601,"data":"    epoch 3/10  avg_loss=2.1572\n"}
+,{"stream_name":"stdout","time":1619.263928697,"data":"    epoch 4/10  avg_loss=1.9396\n"}
+,{"stream_name":"stdout","time":1683.934743842,"data":"    epoch 5/10  avg_loss=1.7886\n"}
+,{"stream_name":"stdout","time":1748.209619122,"data":"    epoch 6/10  avg_loss=1.6491\n"}
+,{"stream_name":"stdout","time":1812.898276948,"data":"    epoch 7/10  avg_loss=1.5244\n"}
+,{"stream_name":"stdout","time":1877.638912653,"data":"    epoch 8/10  avg_loss=1.3868\n"}
+,{"stream_name":"stdout","time":1942.447480429,"data":"    epoch 9/10  avg_loss=1.2709\n"}
+,{"stream_name":"stdout","time":2007.026834994,"data":"    epoch 10/10  avg_loss=1.1871\n"}
+,{"stream_name":"stderr","time":2007.043938824,"data":"/tmp/ipykernel_23/210688343.py:51: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":2007.043965204,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":2007.043971684,"data":"\n"}
+,{"stream_name":"stderr","time":2007.043976188,"data":"/tmp/ipykernel_23/210688343.py:51: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":2007.043981218,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stdout","time":2012.461476101,"data":"  fold 2 balanced_accuracy=0.3333\n"}
+,{"stream_name":"stdout","time":2012.587976499,"data":"--- Fold 3 ---  train=2159  val=540\n"}
+,{"stream_name":"stderr","time":2012.684389138,"data":"[transformers] \u001b[1mDebertaV2ForSequenceClassification LOAD REPORT\u001b[0m from: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stderr","time":2012.684430536,"data":"Key                 | Status  | \n"}
+,{"stream_name":"stderr","time":2012.684435557,"data":"--------------------+---------+-\n"}
+,{"stream_name":"stderr","time":2012.684438953,"data":"pooler.dense.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":2012.684442356,"data":"classifier.bias     | MISSING | \n"}
+,{"stream_name":"stderr","time":2012.684445615,"data":"pooler.dense.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":2012.684448946,"data":"classifier.weight   | MISSING | \n"}
+,{"stream_name":"stderr","time":2012.684452241,"data":"\n"}
+,{"stream_name":"stderr","time":2012.684455438,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":2012.684458662,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":2012.684494815,"data":"\n"}
+,{"stream_name":"stderr","time":2012.684499865,"data":"[transformers] \u001b[1mDebertaV2ForSequenceClassification LOAD REPORT\u001b[0m from: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stderr","time":2012.684504673,"data":"Key                 | Status  | \n"}
+,{"stream_name":"stderr","time":2012.684508542,"data":"--------------------+---------+-\n"}
+,{"stream_name":"stderr","time":2012.68451288,"data":"pooler.dense.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":2012.68451722,"data":"classifier.bias     | MISSING | \n"}
+,{"stream_name":"stderr","time":2012.684521309,"data":"pooler.dense.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":2012.684525725,"data":"classifier.weight   | MISSING | \n"}
+,{"stream_name":"stderr","time":2012.684529999,"data":"\n"}
+,{"stream_name":"stderr","time":2012.684533719,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":2012.684537447,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":2013.093195515,"data":"/tmp/ipykernel_23/210688343.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":2013.093232833,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=USE_AMP)\n"}
+,{"stream_name":"stderr","time":2013.093236615,"data":"/tmp/ipykernel_23/210688343.py:28: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":2013.093239413,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":2013.093241976,"data":"\n"}
+,{"stream_name":"stderr","time":2013.093276734,"data":"/tmp/ipykernel_23/210688343.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":2013.093281707,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=USE_AMP)\n"}
+,{"stream_name":"stderr","time":2013.09328599,"data":"/tmp/ipykernel_23/210688343.py:28: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":2013.093290503,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stdout","time":2077.855583143,"data":"    epoch 1/10  avg_loss=2.8276\n"}
+,{"stream_name":"stdout","time":2141.882942527,"data":"    epoch 2/10  avg_loss=2.3323\n"}
+,{"stream_name":"stdout","time":2206.341722009,"data":"    epoch 3/10  avg_loss=2.0001\n"}
+,{"stream_name":"stdout","time":2270.286215557,"data":"    epoch 4/10  avg_loss=1.8267\n"}
+,{"stream_name":"stdout","time":2334.899477608,"data":"    epoch 5/10  avg_loss=1.6675\n"}
+,{"stream_name":"stdout","time":2399.706538997,"data":"    epoch 6/10  avg_loss=1.5101\n"}
+,{"stream_name":"stdout","time":2464.392354866,"data":"    epoch 7/10  avg_loss=1.3364\n"}
+,{"stream_name":"stdout","time":2529.123047382,"data":"    epoch 8/10  avg_loss=1.1793\n"}
+,{"stream_name":"stdout","time":2593.518655793,"data":"    epoch 9/10  avg_loss=1.0614\n"}
+,{"stream_name":"stdout","time":2657.62782856,"data":"    epoch 10/10  avg_loss=0.9742\n"}
+,{"stream_name":"stderr","time":2657.644201571,"data":"/tmp/ipykernel_23/210688343.py:51: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":2657.644284368,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":2657.644293244,"data":"\n"}
+,{"stream_name":"stderr","time":2657.64429793,"data":"/tmp/ipykernel_23/210688343.py:51: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":2657.644302195,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stdout","time":2662.982618059,"data":"  fold 3 balanced_accuracy=0.3204\n"}
+,{"stream_name":"stdout","time":2663.119157326,"data":"--- Fold 4 ---  train=2160  val=539\n"}
+,{"stream_name":"stderr","time":2663.213448602,"data":"[transformers] \u001b[1mDebertaV2ForSequenceClassification LOAD REPORT\u001b[0m from: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stderr","time":2663.213481452,"data":"Key                 | Status  | \n"}
+,{"stream_name":"stderr","time":2663.213486583,"data":"--------------------+---------+-\n"}
+,{"stream_name":"stderr","time":2663.21349025,"data":"pooler.dense.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":2663.213493795,"data":"classifier.bias     | MISSING | \n"}
+,{"stream_name":"stderr","time":2663.213497375,"data":"pooler.dense.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":2663.213500811,"data":"classifier.weight   | MISSING | \n"}
+,{"stream_name":"stderr","time":2663.21350423,"data":"\n"}
+,{"stream_name":"stderr","time":2663.213507649,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":2663.213512747,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":2663.213521056,"data":"\n"}
+,{"stream_name":"stderr","time":2663.213523572,"data":"[transformers] \u001b[1mDebertaV2ForSequenceClassification LOAD REPORT\u001b[0m from: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stderr","time":2663.213526424,"data":"Key                 | Status  | \n"}
+,{"stream_name":"stderr","time":2663.213528748,"data":"--------------------+---------+-\n"}
+,{"stream_name":"stderr","time":2663.213531066,"data":"pooler.dense.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":2663.213533502,"data":"classifier.bias     | MISSING | \n"}
+,{"stream_name":"stderr","time":2663.213535896,"data":"pooler.dense.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":2663.21353822,"data":"classifier.weight   | MISSING | \n"}
+,{"stream_name":"stderr","time":2663.213540768,"data":"\n"}
+,{"stream_name":"stderr","time":2663.213543015,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":2663.213545418,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":2663.620935255,"data":"/tmp/ipykernel_23/210688343.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":2663.620975192,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=USE_AMP)\n"}
+,{"stream_name":"stderr","time":2663.620979765,"data":"/tmp/ipykernel_23/210688343.py:28: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":2663.620998892,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":2663.62100357,"data":"\n"}
+,{"stream_name":"stderr","time":2663.621007575,"data":"/tmp/ipykernel_23/210688343.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":2663.621031735,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=USE_AMP)\n"}
+,{"stream_name":"stderr","time":2663.621036002,"data":"/tmp/ipykernel_23/210688343.py:28: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":2663.621039979,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stdout","time":2728.853390254,"data":"    epoch 1/10  avg_loss=2.8588\n"}
+,{"stream_name":"stdout","time":2793.40373531,"data":"    epoch 2/10  avg_loss=2.4826\n"}
+,{"stream_name":"stdout","time":2857.7004742,"data":"    epoch 3/10  avg_loss=2.2624\n"}
+,{"stream_name":"stdout","time":2921.806143034,"data":"    epoch 4/10  avg_loss=2.0882\n"}
+,{"stream_name":"stdout","time":2987.132215033,"data":"    epoch 5/10  avg_loss=1.9520\n"}
+,{"stream_name":"stdout","time":3051.418084772,"data":"    epoch 6/10  avg_loss=1.8326\n"}
+,{"stream_name":"stdout","time":3115.999793919,"data":"    epoch 7/10  avg_loss=1.7133\n"}
+,{"stream_name":"stdout","time":3180.352515842,"data":"    epoch 8/10  avg_loss=1.6050\n"}
+,{"stream_name":"stdout","time":3244.961242727,"data":"    epoch 9/10  avg_loss=1.5158\n"}
+,{"stream_name":"stdout","time":3309.710062308,"data":"    epoch 10/10  avg_loss=1.4491\n"}
+,{"stream_name":"stderr","time":3309.727411012,"data":"/tmp/ipykernel_23/210688343.py:51: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":3309.727443359,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":3309.727449783,"data":"\n"}
+,{"stream_name":"stderr","time":3309.727454617,"data":"/tmp/ipykernel_23/210688343.py:51: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":3309.727461817,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stdout","time":3315.050675221,"data":"  fold 4 balanced_accuracy=0.2723\n"}
+,{"stream_name":"stdout","time":3315.092279313,"data":"\n"}
+,{"stream_name":"stdout","time":3315.092317669,"data":"Fine-tuned DeBERTa-v3-base OOF balanced accuracy: 0.2952\n"}
+,{"stream_name":"stdout","time":3315.092323945,"data":"(for reference: attempt 01 TF-IDF+stylo baseline CV 0.3289; attempt 05 +MiniLM-embeddings ungrouped CV 0.3393)\n"}
+,{"stream_name":"stdout","time":3315.137066519,"data":"Per-class recall (lowest first):\n"}
+,{"stream_name":"stdout","time":3315.137108348,"data":"gpt-5.6-terra             0.053333\n"}
+,{"stream_name":"stdout","time":3315.137115219,"data":"gpt-5.6-sol               0.113333\n"}
+,{"stream_name":"stdout","time":3315.137120942,"data":"glm-5.3                   0.133333\n"}
+,{"stream_name":"stdout","time":3315.137126551,"data":"glm-5.3-flash             0.140000\n"}
+,{"stream_name":"stdout","time":3315.137132492,"data":"kimi-k3                   0.160000\n"}
+,{"stream_name":"stdout","time":3315.137137855,"data":"gpt-5.5                   0.166667\n"}
+,{"stream_name":"stdout","time":3315.137143239,"data":"claude-fable-5            0.167785\n"}
+,{"stream_name":"stdout","time":3315.137148891,"data":"gpt-5.6-luna              0.180000\n"}
+,{"stream_name":"stdout","time":3315.137155106,"data":"gemini-3.8-flash          0.193333\n"}
+,{"stream_name":"stdout","time":3315.137160535,"data":"gemini-3.6-flash          0.240000\n"}
+,{"stream_name":"stdout","time":3315.137166499,"data":"claude-sonnet-5           0.253333\n"}
+,{"stream_name":"stdout","time":3315.137186246,"data":"gemini-3.7-flash          0.320000\n"}
+,{"stream_name":"stdout","time":3315.1371915,"data":"claude-opus-4-8           0.326667\n"}
+,{"stream_name":"stdout","time":3315.137196119,"data":"claude-opus-5             0.420000\n"}
+,{"stream_name":"stdout","time":3315.137200751,"data":"gpt-6-astra               0.506667\n"}
+,{"stream_name":"stdout","time":3315.13720516,"data":"qwen3.8-max               0.540000\n"}
+,{"stream_name":"stdout","time":3315.137209326,"data":"claude-opus-4-6           0.586667\n"}
+,{"stream_name":"stdout","time":3315.137213521,"data":"gemini-3.1-pro-preview    0.813333\n"}
+,{"stream_name":"stdout","time":3315.137217623,"data":"dtype: float64\n"}
+,{"stream_name":"stdout","time":3315.137221719,"data":"\n"}
+,{"stream_name":"stdout","time":3315.13722577,"data":"Top confused pairs (true -\u003e predicted):\n"}
+,{"stream_name":"stdout","time":3315.137230394,"data":"  gemini-3.6-flash             -\u003e gemini-3.1-pro-preview        0.413\n"}
+,{"stream_name":"stdout","time":3315.137234755,"data":"  claude-opus-4-8              -\u003e claude-opus-4-6               0.347\n"}
+,{"stream_name":"stdout","time":3315.137239094,"data":"  gpt-5.6-luna                 -\u003e qwen3.8-max                   0.347\n"}
+,{"stream_name":"stdout","time":3315.137243328,"data":"  claude-sonnet-5              -\u003e claude-opus-4-6               0.333\n"}
+,{"stream_name":"stdout","time":3315.137270274,"data":"  gemini-3.8-flash             -\u003e gemini-3.7-flash              0.320\n"}
+,{"stream_name":"stdout","time":3315.137274925,"data":"  gpt-5.6-sol                  -\u003e qwen3.8-max                   0.307\n"}
+,{"stream_name":"stdout","time":3315.137279232,"data":"  gemini-3.7-flash             -\u003e gemini-3.1-pro-preview        0.280\n"}
+,{"stream_name":"stdout","time":3315.137283576,"data":"  gpt-5.6-terra                -\u003e qwen3.8-max                   0.273\n"}
+,{"stream_name":"stdout","time":3315.137287919,"data":"  gpt-5.6-luna                 -\u003e gpt-6-astra                   0.260\n"}
+,{"stream_name":"stdout","time":3315.137292123,"data":"  gpt-5.6-sol                  -\u003e gpt-6-astra                   0.260\n"}
+,{"stream_name":"stdout","time":3315.137296407,"data":"  gemini-3.8-flash             -\u003e gemini-3.1-pro-preview        0.240\n"}
+,{"stream_name":"stdout","time":3315.137300701,"data":"  gpt-6-astra                  -\u003e qwen3.8-max                   0.233\n"}
+,{"stream_name":"stdout","time":3315.137305008,"data":"  kimi-k3                      -\u003e gpt-5.5                       0.233\n"}
+,{"stream_name":"stdout","time":3315.137309421,"data":"  gemini-3.7-flash             -\u003e gemini-3.6-flash              0.220\n"}
+,{"stream_name":"stdout","time":3315.137313794,"data":"  glm-5.3                      -\u003e claude-sonnet-5               0.220\n"}
+,{"stream_name":"stdout","time":3315.756623766,"data":"Training final model on full training data...\n"}
+,{"stream_name":"stderr","time":3315.849755781,"data":"[transformers] \u001b[1mDebertaV2ForSequenceClassification LOAD REPORT\u001b[0m from: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stderr","time":3315.849794776,"data":"Key                 | Status  | \n"}
+,{"stream_name":"stderr","time":3315.849803981,"data":"--------------------+---------+-\n"}
+,{"stream_name":"stderr","time":3315.849806861,"data":"pooler.dense.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":3315.849809895,"data":"classifier.bias     | MISSING | \n"}
+,{"stream_name":"stderr","time":3315.849813368,"data":"pooler.dense.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":3315.849832348,"data":"classifier.weight   | MISSING | \n"}
+,{"stream_name":"stderr","time":3315.849854283,"data":"\n"}
+,{"stream_name":"stderr","time":3315.84985847,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":3315.849862187,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":3315.849866413,"data":"\n"}
+,{"stream_name":"stderr","time":3315.849870071,"data":"[transformers] \u001b[1mDebertaV2ForSequenceClassification LOAD REPORT\u001b[0m from: /kaggle/input/models/illuminatep/deberta-v3-plain/transformers/base/1\n"}
+,{"stream_name":"stderr","time":3315.849874296,"data":"Key                 | Status  | \n"}
+,{"stream_name":"stderr","time":3315.849880048,"data":"--------------------+---------+-\n"}
+,{"stream_name":"stderr","time":3315.849887825,"data":"pooler.dense.weight | MISSING | \n"}
+,{"stream_name":"stderr","time":3315.849890631,"data":"classifier.bias     | MISSING | \n"}
+,{"stream_name":"stderr","time":3315.849893226,"data":"pooler.dense.bias   | MISSING | \n"}
+,{"stream_name":"stderr","time":3315.849895692,"data":"classifier.weight   | MISSING | \n"}
+,{"stream_name":"stderr","time":3315.849898185,"data":"\n"}
+,{"stream_name":"stderr","time":3315.849900581,"data":"Notes:\n"}
+,{"stream_name":"stderr","time":3315.849903018,"data":"- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"}
+,{"stream_name":"stderr","time":3316.255006803,"data":"/tmp/ipykernel_23/210688343.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":3316.255046653,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=USE_AMP)\n"}
+,{"stream_name":"stderr","time":3316.255050211,"data":"/tmp/ipykernel_23/210688343.py:28: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":3316.255053042,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":3316.2550555,"data":"\n"}
+,{"stream_name":"stderr","time":3316.255059026,"data":"/tmp/ipykernel_23/210688343.py:20: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":3316.255077534,"data":"  scaler = torch.cuda.amp.GradScaler(enabled=USE_AMP)\n"}
+,{"stream_name":"stderr","time":3316.255081792,"data":"/tmp/ipykernel_23/210688343.py:28: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":3316.255086507,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stdout","time":3396.963955835,"data":"    epoch 1/10  avg_loss=2.7609\n"}
+,{"stream_name":"stdout","time":3477.897773337,"data":"    epoch 2/10  avg_loss=2.2883\n"}
+,{"stream_name":"stdout","time":3558.327217955,"data":"    epoch 3/10  avg_loss=1.9805\n"}
+,{"stream_name":"stdout","time":3638.440542074,"data":"    epoch 4/10  avg_loss=1.7354\n"}
+,{"stream_name":"stdout","time":3720.117448441,"data":"    epoch 5/10  avg_loss=1.5083\n"}
+,{"stream_name":"stdout","time":3800.760191387,"data":"    epoch 6/10  avg_loss=1.3160\n"}
+,{"stream_name":"stdout","time":3881.840360588,"data":"    epoch 7/10  avg_loss=1.1370\n"}
+,{"stream_name":"stdout","time":3962.789559153,"data":"    epoch 8/10  avg_loss=0.9648\n"}
+,{"stream_name":"stdout","time":4043.444275053,"data":"    epoch 9/10  avg_loss=0.8434\n"}
+,{"stream_name":"stdout","time":4124.0400017,"data":"    epoch 10/10  avg_loss=0.7588\n"}
+,{"stream_name":"stdout","time":4124.040038852,"data":"Saved submission.parquet with 3 rows.\n"}
+,{"stream_name":"stderr","time":4124.041211301,"data":"/tmp/ipykernel_23/210688343.py:51: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":4124.041223786,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":4124.041228693,"data":"\n"}
+,{"stream_name":"stderr","time":4124.04123299,"data":"/tmp/ipykernel_23/210688343.py:51: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":4124.041237747,"data":"  with torch.cuda.amp.autocast(enabled=USE_AMP):\n"}
+,{"stream_name":"stderr","time":4130.114981945,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4130.11501864,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4130.278379485,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4130.278406241,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4131.225617601,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4131.361224586,"data":"[NbConvertApp] Writing 216807 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4134.255308433,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4134.868159354,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":4134.868191186,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":4134.868564126,"data":"[NbConvertApp] Writing 397490 bytes to __results__.html\n"}
+]

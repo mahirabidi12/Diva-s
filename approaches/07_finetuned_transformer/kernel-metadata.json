@@ -1,0 +1,14 @@
+{
+  "id": "abidimahir/name-that-llm-07-finetuned-transformer",
+  "title": "Name That LLM 07 Finetuned Transformer",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "competition_sources": ["name-that-llm"],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "model_sources": ["illuminatep/deberta-v3-plain/Transformers/base/1"]
+}

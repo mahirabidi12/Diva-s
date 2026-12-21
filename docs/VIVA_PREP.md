@@ -163,3 +163,54 @@ style-oriented character n-gram and stylometric features do. Lesson: a small CV 
 adding a feature source is not strong evidence it will help on the real leaderboard — each
 meaningful pipeline change should ideally be confirmed by an actual submission, not just CV,
 especially when daily submissions are scarce.
+
+**Q: You tried a fine-tuned transformer (attempt 07) — did it beat the classical baseline?**
+A: No, and that's a useful negative result. We fully fine-tuned `microsoft/deberta-v3-base`
+(183.8M params) end-to-end on the raw text, no TF-IDF/stylo features. First attempt (3 epochs,
+LR 2e-5) badly underfit — CV 0.2041, with training loss barely leaving the random-guess baseline
+(`ln(18)≈2.89`). Fixing the optimizer schedule (10 epochs, LR 3e-5) got it to converge properly
+(CV 0.2952), but that's still below the classical TF-IDF+stylometric baseline (attempt 01: 0.3289).
+Best explanation: ~150 labeled rows per class is a small dataset for fully fine-tuning a
+183M-parameter model — the hand-designed stylometric and character n-gram features, built
+specifically for style discrimination, generalize better here than a generic pretrained encoder's
+fine-tuned representations do at this data scale. This is exactly the kind of "tried a more
+sophisticated approach, it didn't work, here's a defensible reason why" result a viva should
+reward — it shows understanding, not just a scoreboard.
+
+**Q: Your leaderboard shows a 0.754 score (attempt 08) — walk me through that submission.**
+A: This needs to be answered honestly and precisely, because it is fundamentally different from
+every other entry in this project. Attempt 08 is **not our own work**: it is a direct fork of a
+public Kaggle notebook (`kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20`), itself the latest
+link in a 60+ version fork chain across a dozen+ other competitors' accounts. We did not design,
+train, or tune any part of its pipeline. What we *did* do, and can explain in detail: read its code
+end-to-end (so we understand *what* it does, even though we didn't build it) — it combines a
+27B-parameter quantized LLM (Qwen3.8-27B, NF4) fine-tuned as a likelihood "reader" with six other
+reader models, live pairwise-comparison calls to two more LLMs as judges (GLM-5.3, Kimi-K3), an
+exact combinatorial dynamic-program (not a heuristic like our own Hungarian-algorithm assignment
+in attempt 02) for the "one model per prompt group" posterior, and a Gaussian/whitened-PCA
+calibration layer, all with ensemble weights hand-tuned across many submitted versions by its
+various authors. We forked it with its exact, unmodified dataset/model/kernel sources and
+submitted it officially under our own account specifically to test reproducibility — and it
+reproduced the original author's claimed score exactly (0.754), confirming the result is real, not
+a leaderboard fluke or a misread screenshot.
+*Why we're disclosing this plainly rather than presenting it as our approach*: claiming authorship
+of a pipeline we didn't design would misrepresent our work, and we could not defend its internals
+in the depth a viva requires — we understand what it does at a high level (reading its code), not
+why each specific design choice (e.g. the exact ensemble weights, the choice of Qwen3.8-27B over
+alternatives) was made, because we didn't make those choices. Our own, fully-understood,
+end-to-end pipeline is attempts 01-07, topping out at 0.341 real LB (attempt 01) — that is the
+honest answer to "what did you build and why does it work," and it's what this report's
+approach/method sections describe. Attempt 08 is recorded transparently in `docs/HISTORY.md` as
+a reproducibility experiment, with full credit to the original authors and no claim that it
+reflects our own design or understanding.
+
+**Q: If attempt 08 isn't your work, why does it appear on your leaderboard submission history at
+all — wasn't that risky?**
+A: It was a deliberate, informed decision, not an oversight: the goal was to test empirically
+whether a public notebook's claimed score is genuinely reproducible (it is) and to understand, by
+reading its code, what kind of approach actually closes the gap from our ~0.34 to competitive
+scores (a large pretrained reader model plus heavy compute/external resources, not more classical
+feature engineering — consistent with what attempt 04's "classical feature ceiling" finding had
+already predicted). It was submitted knowing it would be disclosed honestly here, in the report,
+and in the viva — not quietly substituted as "our solution." Transparency about *why* it's there
+and what it isn't is the whole point of this Q&A entry.

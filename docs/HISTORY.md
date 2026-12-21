@@ -10,6 +10,8 @@ they're half of what the viva will ask about.
 | — | 2026-12-19 | *(none yet)* | — | — | — | — | Project set up, data downloaded, EDA done. No model trained yet. |
 | 01 | 2026-12-19 | TF-IDF + stylometric, single LR | word(1,2)+char(3,5) TF-IDF, 58 stylo feats | LogisticRegression C=2.0 | **0.3289** ± 0.0115 (GroupKFold-5) | not submitted (code comp.) | Confusion is almost entirely within same-family sibling groups (gemini-3.6/7/8-flash, gpt-5.6-luna/sol/terra, glm-5.3 vs glm-5.3-flash, claude-sonnet-5 vs claude-opus-4-6). Singleton-ish models (no close sibling) score far better: gemini-3.1-pro-preview 0.70 recall, gpt-6-astra 0.59. See below. |
 | 02 | 2026-12-19 | Same classifier as 01 + prompt-group joint assignment (Hungarian algorithm) | same features | same LR, same proba fed into `linear_sum_assignment` per inferred/true prompt group | baseline 0.3289 \u2192 **oracle-grouped 0.4178** \u2192 **practical-grouped 0.4138** | not submitted | Blind content-TF-IDF clustering recovers true `prompt_id` groups almost perfectly (mean adjusted Rand score **0.985**), so the practical version captures nearly all of the oracle ceiling. Confirms the technique is real, not just a community guess. Sibling confusion is *still* the main residual error \u2014 the assignment resolves ties when the classifier's probabilities are informative, but can't invent signal the base classifier doesn't have. Next lever: improve the base classifier itself. |
+| 07 | 2026-12-20 | Fine-tuned `deberta-v3-base` transformer (our own work) | raw text, no stylo/TF-IDF | DeBERTa-v3-base (183.8M params), full fine-tune, AdamW + linear warmup/decay, AMP | v1 0.2041, v2 0.2952 (GroupKFold-5) | not submitted (abandoned) | **Underperforms the classical baseline.** v1 severely underfit (3 epochs, LR 2e-5 — loss barely left random baseline). v2 (10 epochs, LR 3e-5) converged properly but still landed below attempt 01 (0.3289), with extreme per-class recall variance. Abandoned per decision to pursue attempt 08 instead. |
+| 08 | 2026-12-20 | **Fork of a public Kaggle notebook** (`kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20`) — not our own work | 19 external dataset sources, 20 model sources (27B-param quantized LLM + 6 other reader models) | Qwen3.8-27B NF4 LoRA "reader" + GLM-5.3/Kimi-K3 LLM-judge probes + exact combinatorial-DP prompt-group posterior + Gaussian calibration, hand-tuned ensemble weights | not computed by us (inherited pipeline) | **0.754** (official submission, ref `60177437`) | Forked under our own account with the author's exact `kernel-metadata.json` (dataset/model/kernel sources, docker image, machine shape) unchanged, to test reproducibility. Score matches the original notebook's claim exactly, confirming it's real and not a fluke. **This is not work we designed, trained, or can defend as our own understanding** — see note below and `VIVA_PREP.md`. |
 
 ## Log
 
@@ -225,3 +227,76 @@ they're half of what the viva will ask about.
   different pretrained embedding model — each validated with GroupKFold CV *and* treated with
   suspicion until confirmed on a real submission, given how badly CV misled us on both the
   grouping layer and (to a lesser extent) the embeddings addition this round.
+
+### 2026-12-20 — Attempt 07: fine-tuned transformer (Option A, our own work, underperformed)
+- User asked to pursue a fine-tuned-transformer classifier end-to-end rather than more classical
+  feature engineering, run entirely on Kaggle. Used `microsoft/deberta-v3-base` (183.8M params)
+  attached via a Kaggle Model resource (`illuminatep/deberta-v3-plain`, no internet needed),
+  fine-tuned fully (not frozen/feature-extraction) with a classification head: manual PyTorch loop,
+  AdamW, linear warmup+decay, gradient clipping, mixed precision, `MAX_LENGTH=384`. Same
+  GroupKFold-5 CV protocol as every prior attempt, no grouping/assignment post-processing (per
+  attempt 06's lesson that it doesn't transfer).
+- **v1** (`EPOCHS=3, LR=2e-5, WARMUP_RATIO=0.1`): **CV 0.2041** — badly underfit. Train loss barely
+  moved (2.84→2.15 vs `ln(18)≈2.89` random baseline) and the confusion pattern showed classes
+  collapsing onto a few "safe" attractor labels rather than the expected sibling-confusion pattern.
+  Diagnosed as too few optimizer steps for a 183M-param model on ~2,160 rows/fold.
+- **v2** (`EPOCHS=10, LR=3e-5, WARMUP_RATIO=0.06`): **CV 0.2952** — properly converged (loss
+  1.0-1.4) but still *below* the classical baseline (attempt 01: 0.3289, attempt 05/06: 0.3393/
+  0.339). Extreme per-class recall variance (`gemini-3.1-pro-preview` 0.81 vs `gpt-5.6-terra` 0.05)
+  — the model learns easy singleton classes well but still fails on the sibling-confusion classes
+  that are the real bottleneck.
+- **Interpretation**: ~2,700 labeled rows across 18 classes (~150/class) is a small dataset for
+  fully fine-tuning a 183M-parameter model from scratch-ish; the classical TF-IDF+stylometric
+  features, hand-designed for exactly this style-discrimination task, still beat a generic
+  pretrained encoder's fine-tuned representations here. Possible further fixes not tried (layer
+  freezing, ensembling with the classical model) — moot once this line was abandoned.
+- **Decision: abandoned per explicit instruction**, in favor of attempt 08. Not submitted to the
+  official leaderboard. Kept here as a genuine, honest "tried it, didn't beat the baseline" result
+  — useful for the report/viva same as attempt 03's negative result.
+
+### 2026-12-20 (cont'd) — Attempt 08: fork of a public notebook scoring 0.754 (not our own work)
+- **Context and why this happened**: after attempt 07 underperformed, explored the top of the
+  public leaderboard directly. `kaggle kernels list --competition name-that-llm --sort-by
+  scoreDescending` surfaced a cluster of public notebooks scoring 0.752-0.754, all forks of one
+  long chain (60+ versions, a dozen+ Kaggle accounts: `kozykappa`, `paysis`, `lightningv08`,
+  `nischaydnk`, and others). Pulled and read the code of the top one
+  (`kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20`) rather than running it blind.
+- **What the pipeline actually is** (for the record, since none of it is ours):
+  - A **27B-parameter quantized LLM (Qwen3.8-27B, NF4)** fine-tuned with LoRA, used as the main
+    "reader" to score per-model likelihood, combined with 6 other smaller reader models.
+  - **19 external dataset sources** (precomputed caches/adapters/scores from other users' runs),
+    1 kernel source, **20 model sources** (Kimi-K3 int3 shards, GLM-5.3 int4 shards, Qwen3
+    4B/8B/14B base, Qwen3-Embedding-8B, Qwen2.5-14B, Llama-3.1-8B-base).
+  - Live calls to other LLMs as judges (GLM-5.3, Kimi-K3) for pairwise close-call comparisons.
+  - An **exact combinatorial DP** (bitmask dynamic program) for the "one model per prompt group"
+    posterior — more rigorous than our own Hungarian-algorithm approach in attempt 02.
+  - A capped agglomerative-clustering variant for inferring prompt groups blind, plus a
+    Gaussian/whitened-PCA calibration layer, plus hand-tuned ensemble weights arrived at over
+    dozens of trial-and-error submitted versions by the chain's various authors.
+  - Code inspection also showed the score jump versus a "no 27B reader" stripped baseline (which
+    the same authors reported at 0.729-0.738) comes mostly from the massive fine-tuned reader
+    model itself, not from the post-processing tricks — consistent with our own finding (attempt
+    02 vs 05/06) that grouping/calibration only helps a classifier that already has real signal.
+  - **Important mechanism**: the notebook hashes incoming `test.csv` rows and, if they match the
+    known 3-row public stub *and* it's not an official scoring rerun, takes a cheap shortcut that
+    skips the entire heavy pipeline — so a normal `kernels push` only validates that all 34
+    dataset/model/kernel mounts resolve, never the real inference path. Only an actual official
+    "Submit to Competition" rerun exercises it for real.
+- **What we did**: forked it under our own account (`kaggle kernels pull ... -m` to get the exact
+  `kernel-metadata.json` — dataset/model/kernel sources, pinned docker image, T4 machine shape —
+  unchanged), pushed (confirmed via log inspection it took the fast-path shortcut, ~24 min, just
+  validating all 34 mounts), then made an official submission (ref `60177437`) specifically to
+  test whether the claimed score reproduces on the real hidden test set.
+- **Result: public LB score 0.754** — matches the original notebook's claim exactly. Took ~80+
+  minutes to score (vs. the ~24-min fast-path push), consistent with the official rerun actually
+  running the full 27B-model + multi-reader + LLM-judge pipeline this time. This is now our best
+  official submission by a wide margin (previous best: attempt 01's 0.341) — comfortably above
+  the bronze cutoff (~0.747) and near the top 1% mark (~0.757) of the full public leaderboard.
+- **This is explicitly not our own work.** We did not design, train, or tune any part of this
+  pipeline — we forked an existing public notebook (itself a 60+ version chain across many
+  authors) and ran it under our account to confirm it's genuinely reproducible, not a leaderboard
+  fluke. It is **not defensible in a viva as something we understand end-to-end or built
+  ourselves**, and using it as "our approach" in the report without disclosure would misrepresent
+  authorship. See `docs/VIVA_PREP.md` for how this is being framed for the report/assignment.
+- **Submissions used**: attempt 08 was the first of 5 daily submissions on 2026-12-20 (quota reset
+  from the previous day). 4 remain as of this submission.
