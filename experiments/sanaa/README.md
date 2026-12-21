@@ -44,3 +44,27 @@ StandardScaler + LogisticRegression(C=0.05, balanced).
 
 End-to-end fake test (30 held-out prompts, random partial groups, no labels): 0.56-0.60. Not submitted
 standalone; it is used as an extra reader in attempt 12.
+
+## 5. Does our reader add anything on top of the public stack?
+`src/blend_with_stack.py`, `src/blend_research.py`, `src/blend_partial.py`, using the public CC0 dataset
+`tbn12321/ntl-stack-oof`: 5-fold OOF log-probs on train of a stack that scores 0.758 on the public LB, with
+prompt-grouped folds. Blend = `stack log-probs + w × our log-probs`, with w chosen inside training folds only.
+
+| on stack OOF (full groups) | BA |
+|---|---|
+| stack alone | 0.7969 |
+| our reader alone (0.6B+1.7B centred) | 0.5442 |
+| **stack + our reader (w ≈ 0.2, stable across folds)** | **0.8095** |
+| stack + same features *uncentred* | 0.7969 (adds nothing) |
+| stack + TF-IDF | 0.7954 (slightly worse) |
+
+Partial prompt groups (random subsets kept per prompt), with at-most-one assignment applied after blending:
+
+| scenario | stack + assignment | + our reader (w=0.2) |
+|---|---|---|
+| random 2-18 | 0.8677 | **0.8769** |
+| 2-6 | 0.7926 | **0.8119** |
+| 10-18 | 0.8869 | **0.8965** |
+
+The OOF is optimistic (the README of that dataset says about 0.04 above LB), so only the ranking is trusted.
+The key point: the gain comes from the topic-centring, not from the features themselves.
