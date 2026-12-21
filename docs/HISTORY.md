@@ -345,3 +345,21 @@ they're half of what the viva will ask about.
   well they separate it (AUC ≤ 0.71 everywhere). That is why the post-hoc duplicate fixes target
   this pair.
 - **Results:** see table (filled in when scoring finishes).
+
+### 2026-12-22 (cont'd) — Attempt 12: offline search for new levers (Chhavi, nothing submitted)
+- Followed handoff 2: every idea validated on `tbn12321/ntl-stack-oof` (5 prompt folds, any
+  weight chosen on 4 folds) and under partial / uneven prompt groups. Full table, scripts and
+  raw results in `approaches/12_offline_exploration/` (`RESULTS.md`).
+- **Final distinct-author DP over recovered groups:** +0.07 with 2–18 passages per prompt, but
+  only ≈+0.006 (worst draw −0.003) in a realistic simulation (1–8 passages per prompt, ~2,000
+  prompts' worth of Open Pool distractors). Public write-ups report the same CV-vs-LB trap.
+  Not submitted.
+- **Per-class offsets:** −0.007 on full train, −0.016 to +0.004 on uneven draws. Rejected.
+- **Open Pool sibling specialists (TF-IDF):** GPT-5.6 −0.0004, GLM 0.0000, Flash −0.0007,
+  Claude +0.0015. Too weak (within-group accuracy far below the stack). Rejected / parked.
+- **Test-time self-training:** −0.003 to 0.000. Rejected.
+- **Conclusion:** none of the cheap post-hoc levers clears the LB noise floor. The 0.04 gap to
+  gold is not in post-processing. It would need a much stronger sibling reader trained on the
+  external pool (multi-day GPU work), or knowledge of the test structure we don't have.
+- **Repo note:** attempts 10–11 were first pushed to `main` (commit `a8dcbc6`) before the
+  "branch `chhavi` only" rule; all later work is on `chhavi`.

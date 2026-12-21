@@ -1,0 +1,2 @@
+claude: pool rows 125000, within-group acc specialist 0.698 vs stack 0.838; BA base 0.7969 -> cv 0.7984 (+0.0015) w picks [0.2, 0.1, 0.1, 0.2, 0.1]; fixed-w BA 0:0.7969 0.1:0.7991 0.2:0.7991 0.3:0.7977 0.5:0.7969 0.75:0.7962 1.0:0.7939 1.5:0.7924  [397s]
+flash: pool rows 61497, within-group acc specialist 0.576 vs stack 0.689; BA base 0.7969 -> cv 0.7962 (-0.0007) w picks [0.2, 0.3, 0.2, 0.3, 0]; fixed-w BA 0:0.7969 0.1:0.7958 0.2:0.7969 0.3:0.7973 0.5:0.7951 0.75:0.7947 1.0:0.7921 1.5:0.7906  [129s]
