@@ -398,3 +398,16 @@ they're half of what the viva will ask about.
 - **Not submitted** (team decision). Note the guard cannot make a slow run score well: if the
   base ensemble itself runs past 495 min the file falls back to the CPU classifier (~0.3).
   It turns a timeout into a scored submission and drops late optional stages first.
+
+### 2026-12-22 (cont'd) — Research on how the top scores are reached; attempt 13 (prepared, not submitted)
+- Read participants' public write-ups (PiKa919, LatkoNazar, yauwes, ning-bao, Jun Matsui,
+  RohanExploit). No 0.8+ team has published. Consensus facts: the hidden test is ~2 passages
+  per prompt; hard prompt assignment and full-group CV mislead; the biggest levers are data volume
+  and honestly fitted blend weights.
+- Compared Mahir's running attempt 09 (cell-level): different approach (own Claude/Gemini
+  class-tagged readers), but built on the 0.754 base without the Flash gate, readers at
+  0.51–0.52 within-family CV blended at 0.6 with up to 25% of rows changed, and no time guard.
+- **Attempt 13** (`approaches/13_fitted_member_weights/`): the attempt-10 code (0.757) with the
+  six readers' weights replaced by PiKa919's fitted vector (13a) or a half step (13b). Offline
+  evidence is theirs (+0.034 natural density, +0.028 dense), never LB-confirmed. Both carry the
+  time guard. Pushed and saved on Kaggle; not submitted (waiting for the team's go).
