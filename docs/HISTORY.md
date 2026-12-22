@@ -370,3 +370,31 @@ they're half of what the viva will ask about.
   external pool (multi-day GPU work), or knowledge of the test structure we don't have.
 - **Repo note:** attempts 10–11 were first pushed to `main` (commit `a8dcbc6`) before the
   "branch `chhavi` only" rule; all later work is on `chhavi`.
+
+### 2026-12-22 (cont'd) — Why attempt 11 timed out, and attempt 11b (time guard, not submitted)
+- **Diagnosis.** Kaggle's message: "Notebook Timeout ... exceeded the allowed runtime" (9 h).
+  The hidden rerun's logs are not visible, so the cause was found in the code. The matterhorn
+  V1 line has **no wall-clock guard**: every stage receives the start time (`started` /
+  `NB_T0`) but none of them uses it to stop, and the workers are waited on with no timeout.
+  wellkilo's 0.755 notebook ran the whole pipeline under a 525-minute stop with a last-good
+  checkpoint (`ntl_guard.py`); that guard was lost further down the fork chain. Our attempt 11
+  change is a few CPU seconds, so the overrun came from the base pipeline's own GPU stages,
+  whose duration varies between reruns. Attempt 10 (same pipeline) happened to finish in time.
+  **Any notebook of this line can time out**, including attempt 10 and Sanaa's v3.
+- **Attempt 11b** (`approaches/11b_flashgate_peer_timeguard/`, `build_notebook.py` →
+  `add_time_guard()`, reusable on any notebook of this line):
+  1. a watchdog thread stops every worker process of the kernel 495 min after start (limit
+     540), and keeps stopping new ones; each optional stage already catches a failed worker
+     and keeps the last validated submission;
+  2. V1 likelihood / Kimi / GPT reader / ATLAS are not started with fewer than 90 / 50 / 30 /
+     40 min left (using the notebook's own switches);
+  3. if the base ensemble fails or is stopped, the notebook's CPU classifier writes a valid
+     file instead of crashing;
+  4. self-test on the preview: a sleeping child must be stopped.
+- **Checks:** local tests (deadline in 4 s: overdue worker stopped at 4.1 s, a worker started
+  after the deadline stopped within 5 s, late stages skipped; base failure → CPU path);
+  Kaggle save run of `chhaviahlawat/ntl-b2-flashgate-peer-timeguard` v1 completed: self-test
+  passed, 40 mounts verified, valid 3-row file.
+- **Not submitted** (team decision). Note the guard cannot make a slow run score well: if the
+  base ensemble itself runs past 495 min the file falls back to the CPU classifier (~0.3).
+  It turns a timeout into a scored submission and drops late optional stages first.
