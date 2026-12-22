@@ -13,8 +13,8 @@ they're half of what the viva will ask about.
 | 07 | 2026-12-20 | Fine-tuned `deberta-v3-base` transformer (our own work) | raw text, no stylo/TF-IDF | DeBERTa-v3-base (183.8M params), full fine-tune, AdamW + linear warmup/decay, AMP | v1 0.2041, v2 0.2952 (GroupKFold-5) | not submitted (abandoned) | **Underperforms the classical baseline.** v1 severely underfit (3 epochs, LR 2e-5 — loss barely left random baseline). v2 (10 epochs, LR 3e-5) converged properly but still landed below attempt 01 (0.3289), with extreme per-class recall variance. Abandoned per decision to pursue attempt 08 instead. |
 | 08 | 2026-12-20 | **Fork of a public Kaggle notebook** (`kozykappa/lb-0-754-ntl-qwen3-8-27b-nf4-weight-2-20`) — not our own work | 19 external dataset sources, 20 model sources (27B-param quantized LLM + 6 other reader models) | Qwen3.8-27B NF4 LoRA "reader" + GLM-5.3/Kimi-K3 LLM-judge probes + exact combinatorial-DP prompt-group posterior + Gaussian calibration, hand-tuned ensemble weights | not computed by us (inherited pipeline) | **0.754** (official submission, ref `60177437`) | Forked under our own account with the author's exact `kernel-metadata.json` (dataset/model/kernel sources, docker image, machine shape) unchanged, to test reproducibility. Score matches the original notebook's claim exactly, confirming it's real and not a fluke. **This is not work we designed, trained, or can defend as our own understanding** — see note below and `VIVA_PREP.md`. |
 | 09 | 2026-12-20 | Fork of kozykappa's public "[LB 0.755] Kimi Probe Calibration + Qwen 27B" (Sanaa) | inherited | Kimi probe weight 0.10 → 0.08 + per-stage time guards | — | **0.755** (ref `60182953`) | Credited fork. |
-| 10 | 2026-12-22 | Control: unmodified fork of `matterhorn3838/name-that-llm-v1` (lightningv08 0.756 line + evereschen Flash Morphology Gate, `WEIGHT=0.30`) | inherited | inherited | — | PENDING (ref `60234577`) | Credited fork, run as the control for attempt 11 so the effect of our change can be read directly. |
-| 11 | 2026-12-22 | Attempt 10 + kozykappa's Dual Prompt Matching & Peer Consistency, run after the Flash gate | inherited + saved Qwen/TF-IDF prompt groups | Peer step limited to Claude/Gemini, both matchers must agree, ≤1 change per group, ≤8 changes total; **our change: rows moved by the Flash gate are excluded both as candidates and as the confident peer** | — | PENDING (ref `60234579`) | First change of ours on top of the public frontier. Rebuilt by `approaches/11_flashgate_peer_consistency/build_notebook.py`. |
+| 10 | 2026-12-22 | Control: unmodified fork of `matterhorn3838/name-that-llm-v1` (lightningv08 0.756 line + evereschen Flash Morphology Gate, `WEIGHT=0.30`) | inherited | inherited | — | **0.757** (ref `60234577`) | Credited fork, run as the control for attempt 11 so the effect of our change can be read directly. |
+| 11 | 2026-12-22 | Attempt 10 + kozykappa's Dual Prompt Matching & Peer Consistency, run after the Flash gate | inherited + saved Qwen/TF-IDF prompt groups | Peer step limited to Claude/Gemini, both matchers must agree, ≤1 change per group, ≤8 changes total; **our change: rows moved by the Flash gate are excluded both as candidates and as the confident peer** | — | **failed: exceeded runtime** (ref `60234579`) | First change of ours on top of the public frontier. Rebuilt by `approaches/11_flashgate_peer_consistency/build_notebook.py`. |
 
 ## Log
 
@@ -344,7 +344,14 @@ they're half of what the viva will ask about.
   the 3.7/3.8 pair, the files differ mostly in *where they put the boundary* rather than in how
   well they separate it (AUC ≤ 0.71 everywhere). That is why the post-hoc duplicate fixes target
   this pair.
-- **Results:** see table (filled in when scoring finishes).
+- **Results:** attempt 10 scored **0.757** (new team best, up from 0.755). Attempt 11 **failed
+  with "exceeded the allowed runtime"**, so no score. Our added step is a few CPU seconds
+  (numpy over ~4k rows) plus two extra arrays saved in an npz, so it cannot explain hours.
+  Most likely the base pipeline already runs close to the 9 h limit and the hidden rerun's
+  runtime varies (both reruns ran at the same time). Lesson: **any variant of this pipeline can
+  time out**, and there's no safety margin. Before re-spending a submission on 11, it needs an
+  explicit time guard (skip optional stages when elapsed time passes a cutoff, as kozykappa's
+  0.755 "per-stage time-limit guards" did).
 
 ### 2026-12-22 (cont'd) — Attempt 12: offline search for new levers (Chhavi, nothing submitted)
 - Followed handoff 2: every idea validated on `tbn12321/ntl-stack-oof` (5 prompt folds, any
