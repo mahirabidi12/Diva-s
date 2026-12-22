@@ -68,3 +68,20 @@ Partial prompt groups (random subsets kept per prompt), with at-most-one assignm
 
 The OOF is optimistic (the README of that dataset says about 0.04 above LB), so only the ranking is trusted.
 The key point: the gain comes from the topic-centring, not from the features themselves.
+
+## 6. Why attempt 12 lost on the leaderboard (0.737 vs 0.757), and the k≈2 regime
+`src/diagnose_v3.py`, `src/tiebreak_exp.py`, `src/k2_regime.py`.
+- Against the pipeline's own stage-1 members (honest L24 OOF + native expert) our reader still adds +0.004 to
+  +0.013 offline, so the idea was not the problem; the regime was.
+- The hidden test has about 2 passages per prompt (public write-up, r=0.91 with the LB when replayed). Centring
+  within groups of 1–2 is meaningless, and v3 sent singletons through the centred classifier.
+- Tie-breaker use (the public precedent that worked for small models) under a replayed sparse regime:
+
+| regime | reader alone | stack | stack + our tie-breaker |
+|---|---|---|---|
+| ~2 per prompt | 0.39–0.40 | 0.805 | 0.799–0.804 (worse) |
+| exactly 2 | 0.34–0.39 | 0.792 | 0.782–0.792 (worse) |
+| 2–6 per prompt | 0.46 | 0.803 | 0.811 (better, wrong regime) |
+
+Conclusion: no form of this reader that we can validate helps at k≈2. Dropped for the LB; the capstone track
+(`docs/sanaa/CAPSTONE_GOLD_PLAN.md`) replaces it with readers trained on the Open Pool and k≈2 validation.

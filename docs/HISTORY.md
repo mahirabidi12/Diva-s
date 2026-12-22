@@ -15,7 +15,8 @@ they're half of what the viva will ask about.
 | 09 | 2026-12-20 | Fork of kozykappa's public "[LB 0.755] Kimi Probe Calibration + Qwen 27B" (Sanaa) | inherited | Kimi probe weight 0.10 → 0.08 + per-stage time guards | — | **0.755** (ref `60182953`) | Credited fork. |
 | 10 | 2026-12-22 | Control: unmodified fork of `matterhorn3838/name-that-llm-v1` (lightningv08 0.756 line + evereschen Flash Morphology Gate, `WEIGHT=0.30`) | inherited | inherited | — | PENDING (ref `60234577`) | Credited fork, run as the control for attempt 11 so the effect of our change can be read directly. |
 | 11 | 2026-12-22 | Attempt 10 + kozykappa's Dual Prompt Matching & Peer Consistency, run after the Flash gate | inherited + saved Qwen/TF-IDF prompt groups | Peer step limited to Claude/Gemini, both matchers must agree, ≤1 change per group, ≤8 changes total; **our change: rows moved by the Flash gate are excluded both as candidates and as the confident peer** | — | PENDING (ref `60234579`) | First change of ours on top of the public frontier. Rebuilt by `approaches/11_flashgate_peer_consistency/build_notebook.py`. |
-| 12 | 2026-12-22 | Whodunit v3 (Sanaa): attempt 10's base + **our topic-centred frozen Qwen3-0.6B/1.7B reader** blended into infer.py as `log P + 0.2·log Q` | inherited + our reader (7-layer mean-pooled hidden states, centred within recovered prompt groups) | our linear head (LR C=0.05, trained on train.csv), agreement gate ≥0.30, fail-safe to base output | stack-OOF blend: 0.797 → 0.810 (full groups); +0.009..+0.019 with partial groups | PENDING (ref `60236240`) | Second change of ours on the public frontier. Read against attempt 10 (same base). Details: `approaches/12_whodunit_v3_reader_blend/`, `experiments/sanaa/README.md`. |
+| 12 | 2026-12-22 | Whodunit v3 (Sanaa): attempt 10's base + **our topic-centred frozen Qwen3-0.6B/1.7B reader** blended into infer.py as `log P + 0.2·log Q` | inherited + our reader (7-layer mean-pooled hidden states, centred within recovered prompt groups) | our linear head (LR C=0.05, trained on train.csv), agreement gate ≥0.30, fail-safe to base output | stack-OOF blend: 0.797 → 0.810 (full groups); +0.009..+0.019 with partial groups | **0.737** (ref `60236240`) — negative result, 0.020 below attempt 10 | Second change of ours on the public frontier. Read against attempt 10 (same base). Details: `approaches/12_whodunit_v3_reader_blend/`, `experiments/sanaa/README.md`. |
+| 13 | 2026-12-22 | Reproduction of the public 0.758 line (Sanaa): lightningv08 "Flash Pairs" = attempt 10's pipeline with Kimi probe 0.07, Flash-gate floor 0.30, margin 1.10 | inherited | inherited | — | PENDING | Credited reproduction, run as the assignment submission and the capstone's reference ceiling. `approaches/13_0758_line_reproduction/`. |
 
 ## Log
 
@@ -362,4 +363,17 @@ they're half of what the viva will ask about.
 - **Attempt 12** puts this reader into matterhorn V1 (same base as attempt 10). Built in the browser because API
   pushes of >1 MB or GPU notebooks were rejected (403) on Sanaa's account. Verified on Kaggle: the reader ran in the
   commit run, the patch is present exactly once, the notebook parses. Submitted 22 Dec, score pending.
+
+### 2026-12-22 (evening) — Sanaa: attempt 12 scored 0.737; the k≈2 lesson; capstone plan
+- **Attempt 12 = 0.737**, 0.020 below attempt 10 (0.757, same base without our reader). Chhavi's attempt 10
+  confirmed the base; attempt 11 still scoring.
+- **Cause:** the hidden test has ~2 passages per prompt (public measurement; our own replay agrees). Our reader's
+  gain came from prompt-group centring, which needs ≥4 passages per group; at k≈2 it is neutral or harmful, and v3
+  also routed singletons through the centred head. The offline file we validated on (tbn stack OOF) was built with
+  full 18-passage groups, so it rewarded exactly what fails on the test. Details: `experiments/sanaa/README.md` §6.
+- **Public evidence reviewed:** every gain since 0.744 is a post-hoc sibling fix on one pipeline; frontier 0.758;
+  73% of its errors are within-family; the top 30 (0.80+) use their own trained readers.
+- **Decision:** attempt 13 reproduces the 0.758 line to secure silver for the assignment. Our own improvements move
+  to the capstone track: `docs/sanaa/CAPSTONE_GOLD_PLAN.md` (k≈2 validation harness, readers trained on the Open
+  Pool, sibling specialists as late-stage tie-breakers). Not finishable by today; phased to 13 Jan.
 

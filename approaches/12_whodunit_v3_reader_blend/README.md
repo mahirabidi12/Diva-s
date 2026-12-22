@@ -1,7 +1,7 @@
 # Attempt 12: Whodunit v3, public 0.756 line + Flash Gate + our topic-centred Qwen reader
 
 **Kaggle notebook:** `sanaaara/whodunit-v3-reader-blend`, version 2. Submitted 22 Dec 2026, about 02:20 IST.
-**Public LB:** pending.
+**Public LB: 0.737** (22 Dec 2026). Negative result: 0.020 below attempt 10 (same base without our reader). Diagnosis in `docs/HISTORY.md` (22 Dec entry) and `experiments/sanaa/src/k2_regime.py`.
 
 ## What is ours and what is not
 - **Base (not ours, credited):** matterhorn3838 "Name THAT LLM V1", which is lightningv08's 0.756 pipeline

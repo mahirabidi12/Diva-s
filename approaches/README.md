@@ -14,7 +14,8 @@ and `notebook.ipynb` (or `.py` scripts). Mirror results into `docs/HISTORY.md`'s
 | `07_finetuned_transformer/` | Fully fine-tuned `deberta-v3-base` classifier, our own work | done — **underperformed**. v1 CV 0.2041 (underfit), v2 CV 0.2952 (properly trained, still below attempt 01's 0.3289). Not submitted. Abandoned. |
 | `08_public_notebook_replication/` | **Fork of a public Kaggle notebook** (27B-param quantized LLM reader + LLM-judge probes + exact-DP prompt-group posterior + Gaussian calibration) — **not our own work** | done — official **public LB 0.754**, reproduces the original author's claimed score exactly. Not designed/trained/understood by us end-to-end; see `docs/HISTORY.md` and `docs/VIVA_PREP.md` for the full disclosure note. |
 | `09_public_0755_reproduction/` | Credited fork of kozykappa's public 0.755 notebook (Kimi probe 0.08 + per-stage time guards), not our own work | done — **public LB 0.755** (Sanaa) |
-| `12_whodunit_v3_reader_blend/` | Attempt 10's base + **our topic-centred frozen Qwen3-0.6B/1.7B reader**, blended into infer.py at w=0.2 with a fail-safe gate | submitted 22 Dec — pending. Offline: +0.009 to +0.019 on the public stack OOF with partial groups (Sanaa) |
+| `12_whodunit_v3_reader_blend/` | Attempt 10's base + **our topic-centred frozen Qwen3-0.6B/1.7B reader**, blended into infer.py at w=0.2 with a fail-safe gate | **public LB 0.737, negative result** (0.020 below attempt 10). Cause: the hidden test has ~2 passages per prompt, so prompt-group centring does not apply. See `docs/HISTORY.md` 22 Dec (Sanaa) |
+| `13_0758_line_reproduction/` | Credited reproduction of the public 0.758 line (lightningv08 Flash Pairs), assignment submission and capstone reference ceiling | submitted 22 Dec — pending (Sanaa) |
 
 **Current best on the real Kaggle leaderboard: attempt 08, public score 0.754 (forked public
 notebook — not our own work).** Our own best original-work submission is attempt 01, public score
