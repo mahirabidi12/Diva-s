@@ -411,3 +411,16 @@ they're half of what the viva will ask about.
   six readers' weights replaced by PiKa919's fitted vector (13a) or a half step (13b). Offline
   evidence is theirs (+0.034 natural density, +0.028 dense), never LB-confirmed. Both carry the
   time guard. Pushed and saved on Kaggle; not submitted (waiting for the team's go).
+
+### 2026-12-23 — Attempt 13a result: 0.730 (negative), Mahir's 09 timed out
+- **13a scored 0.730** (ref `60271459`), 0.027 below the unchanged attempt 10 (0.757). Same code
+  and same inputs; only the six reader weights changed. So PiKa919's weights, fitted on Open Pool
+  passages, **do not transfer** to the hidden test. Likely reasons: (1) the pool eval set is not
+  distributed like the test; (2) the downstream stages (27B reader at 2.2, native share, GLM/Kimi
+  /ATLAS margins, Flash gate) were tuned on the LB around the old base scores, and shifting the base
+  pushes them off their calibrated range; (3) n14b_clean (cut from 2.5 to 0.33) differs from
+  the n14b they fitted. 13b (half step) is not worth a submission after this.
+- Guard check: 13a finished inside the limit and was scored, as intended.
+- Mahir's attempt 09 (ref `60265099`) hit "Notebook Timeout" (no time guard).
+- **Lesson:** offline evidence measured on a different distribution (pool passages) is not enough
+  for this pipeline; only LB-validated changes have moved it. Attempt 10 (0.757) stays our best.
